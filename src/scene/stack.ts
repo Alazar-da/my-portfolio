@@ -19,8 +19,8 @@ interface Options {
 
 const W = 4.4;
 const D = 3.2;
-const BLUE = 0x3f7cff;
-const ICE = 0x9ad4ff;
+const BLUE = new THREE.Color(0x3a63b8);
+const GOLD = new THREE.Color(0xe0a83c);
 
 function gearShape(teeth: number, radius: number, hole: number) {
   const shape = new THREE.Shape();
@@ -71,15 +71,16 @@ export function createStack(canvas: HTMLCanvasElement, { still, onSelect }: Opti
   key.shadow.camera.right = key.shadow.camera.top = 5;
   key.shadow.bias = -0.0006;
   key.shadow.normalBias = 0.03;
-  const rim = new THREE.PointLight(BLUE, 60, 16);
+  const rim = new THREE.PointLight(BLUE, 45, 16);
   rim.position.set(-5, 1, -3);
   scene.add(key, rim);
 
-  const body = new THREE.MeshPhysicalMaterial({ color: 0x12307f, metalness: 0.4, roughness: 0.38, clearcoat: 0.6, clearcoatRoughness: 0.25 });
-  const steel = new THREE.MeshStandardMaterial({ color: 0x9fbcff, metalness: 0.85, roughness: 0.24 });
-  const inset = new THREE.MeshStandardMaterial({ color: 0x0a1330, metalness: 0.5, roughness: 0.5 });
+  const body = new THREE.MeshPhysicalMaterial({ color: 0x0b1f52, metalness: 0.3, roughness: 0.36, clearcoat: 0.6, clearcoatRoughness: 0.25 });
+  const steel = new THREE.MeshStandardMaterial({ color: 0x8d9dbf, metalness: 0.9, roughness: 0.24 });
+  const inset = new THREE.MeshStandardMaterial({ color: 0x060b18, metalness: 0.5, roughness: 0.5 });
+  const brass = new THREE.MeshStandardMaterial({ color: 0xc9973a, metalness: 0.95, roughness: 0.28 });
   // One glow material per plate, so the chosen plate can light up.
-  const glows = Array.from({ length: 4 }, () => new THREE.MeshStandardMaterial({ color: 0x0b1a44, emissive: BLUE, emissiveIntensity: 0.9, roughness: 0.4 }));
+  const glows = Array.from({ length: 4 }, () => new THREE.MeshStandardMaterial({ color: 0x0a1326, emissive: BLUE, emissiveIntensity: 0.9, roughness: 0.4 }));
 
   const model = new THREE.Group();
   scene.add(model);
@@ -115,7 +116,7 @@ export function createStack(canvas: HTMLCanvasElement, { still, onSelect }: Opti
     add(g, box(3.4, 0.07, 0.24), steel, 0, 0.2, -0.95);
     add(g, box(0.72, 0.07, 1.65), body, -1.34, 0.2, 0.15);
     for (let k = 0; k < 4; k++) add(g, box(0.48, 0.05, 0.12), k === 0 ? glows[0] : steel, -1.34, 0.25, -0.45 + k * 0.3);
-    add(g, box(1.22, 0.07, 0.62), glows[0], -0.24, 0.2, -0.38);
+    add(g, box(1.22, 0.07, 0.62), body, -0.24, 0.2, -0.38);
     add(g, box(1.22, 0.07, 0.62), body, 1.09, 0.2, -0.38);
     add(g, new THREE.TorusGeometry(0.17, 0.05, 12, 32), steel, 1.09, 0.27, -0.38).rotation.x = Math.PI / 2;
     add(g, box(2.55, 0.07, 0.86), body, 0.42, 0.2, 0.52);
@@ -139,7 +140,7 @@ export function createStack(canvas: HTMLCanvasElement, { still, onSelect }: Opti
       gears.push({ mesh, speed });
     };
     gear(18, -0.95, 0.05, 0.36, 0, steel);
-    gear(12, 0.55, 0.05, -0.54, Math.PI / 12, body);
+    gear(12, 0.55, 0.05, -0.54, Math.PI / 12, brass);
     gear(9, 1.42, -0.55, 0.72, 0.25, steel);
   }
 
@@ -171,13 +172,13 @@ export function createStack(canvas: HTMLCanvasElement, { still, onSelect }: Opti
 
   // Requests travelling between the layers
   const packetGeo = new THREE.CapsuleGeometry(0.035, 0.16, 4, 10);
-  const packetMat = new THREE.MeshBasicMaterial({ color: ICE });
-  const packets = Array.from({ length: 10 }, (_, k) => {
+  const packetMat = new THREE.MeshBasicMaterial({ color: GOLD });
+  const packets = Array.from({ length: 6 }, (_, k) => {
     const m = new THREE.Mesh(packetGeo, packetMat);
     m.position.x = (k % 2 ? 1 : -1) * (W / 2 - 0.42 - (k % 3) * 0.12);
     m.position.z = (k % 4 < 2 ? 1 : -1) * (D / 2 - 0.2);
     model.add(m);
-    return { m, at: k / 10, up: k % 2 ? 1 : -1 };
+    return { m, at: k / 6, up: k % 2 ? 1 : -1 };
   });
 
   let chosen = 0;
@@ -224,13 +225,14 @@ export function createStack(canvas: HTMLCanvasElement, { still, onSelect }: Opti
       p.position.y = (1.5 - i) * 1.12 * spread + lift[i];
       p.position.x += ((on ? slide : 0) - p.position.x) * ease;
       p.position.z += ((on ? 1 : 0) - p.position.z) * ease;
-      glows[i].emissiveIntensity += ((on ? 3.2 : 0.7) - glows[i].emissiveIntensity) * ease;
+      glows[i].emissiveIntensity += ((on ? 1 : 0.6) - glows[i].emissiveIntensity) * ease;
+      glows[i].emissive.lerp(on ? GOLD : BLUE, ease);
     });
-    bars.forEach((b, i) => { b.scale.y = 0.22 + 0.2 * (1 + Math.sin(time * 1.3 + i * 0.9)); });
-    gears.forEach((g) => { g.mesh.rotation.z += still ? 0 : g.speed * dt; });
-    lamps.forEach((l, i) => l.scale.setScalar(Math.sin(time * 4 + i * 1.7) > -0.3 ? 1 : 0.4));
+    bars.forEach((b, i) => { b.scale.y = 0.22 + 0.2 * (1 + Math.sin(time * 0.7 + i * 0.9)); });
+    gears.forEach((g) => { g.mesh.rotation.z += still ? 0 : g.speed * 0.55 * dt; });
+    lamps.forEach((l, i) => l.scale.setScalar(Math.sin(time * 1.6 + i * 1.7) > -0.3 ? 1 : 0.4));
     packets.forEach((p) => {
-      const t = (p.at + time * 0.22) % 1;
+      const t = (p.at + time * 0.13) % 1;
       p.m.position.y = p.up * (t - 0.5) * 4 * spread;
       p.m.scale.setScalar(Math.sin(t * Math.PI));
     });
@@ -314,7 +316,7 @@ export function createStack(canvas: HTMLCanvasElement, { still, onSelect }: Opti
       removeEventListener('pointercancel', cancel);
       document.removeEventListener('visibilitychange', wake);
       scene.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); });
-      [body, steel, inset, packetMat, ...glows].forEach((m) => m.dispose());
+      [body, steel, brass, inset, packetMat, ...glows].forEach((m) => m.dispose());
       room.dispose();
       env.dispose();
       pmrem.dispose();

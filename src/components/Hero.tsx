@@ -36,7 +36,7 @@ export default function Hero() {
 
   useEffect(() => {
     if (!auto) return;
-    const t = setInterval(() => setLayer((l) => (l + 1) % layers.length), 3800);
+    const t = setInterval(() => setLayer((l) => (l + 1) % layers.length), 5500);
     return () => clearInterval(t);
   }, [auto]);
 
