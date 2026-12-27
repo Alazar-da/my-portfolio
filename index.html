@@ -19,9 +19,8 @@
       content="Alazar Damena, Full-Stack Developer, React Developer, Next.js, TypeScript, PostgreSQL, NestJS, React Native, Addis Ababa, Ethiopia, Web Developer"
     />
     <meta name="author" content="Alazar Damena" />
+    <meta name="theme-color" content="#050a18" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1c0b19" media="(prefers-color-scheme: dark)" />
 
     <!-- ============== Canonical ============== -->
     <link rel="canonical" href="https://alazarda-portfolio.vercel.app/" />
@@ -29,7 +28,7 @@
     <!-- ============== Favicon (SVG) ============== -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="mask-icon" href="/favicon.svg" color="#c81e3a" />
+    <link rel="mask-icon" href="/favicon.svg" color="#3f7cff" />
 
     <!-- ============== Open Graph / Facebook ============== -->
     <meta property="og:type" content="website" />
@@ -68,16 +67,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&family=Hanken+Grotesk:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Set the theme before first paint -->
+    <!-- Set the theme before first paint; dark unless the visitor picked light -->
     <script>
       try {
-        var t = localStorage.getItem('theme');
-        if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
-          document.documentElement.classList.add('dark');
+        if (localStorage.getItem('theme-choice') === 'light') document.documentElement.classList.add('light');
       } catch (e) {}
     </script>
   </head>

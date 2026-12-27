@@ -1,10 +1,19 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { email, links } from '../data';
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
+const clock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Addis_Ababa' });
+
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
+
+  const [time, setTime] = useState(() => clock.format(new Date()));
+
+  useEffect(() => {
+    const t = setInterval(() => setTime(clock.format(new Date())), 10_000);
+    return () => clearInterval(t);
+  }, []);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -27,10 +36,10 @@ export default function Contact() {
 
   return (
     <section className="contact band" id="contact" aria-labelledby="contact-title">
-      <div>
+      <div className="reveal">
         <h2 id="contact-title">Tell me what you need built</h2>
         <p className="lead">
-          I work directly with clients, from requirements through testing and release.
+          I am in Addis Ababa (UTC+3), where it is {time} now, and I keep overlap hours to suit your team.
         </p>
         <ul className="ways">
           <li><a href={`mailto:${email}`}>{email}</a></li>
@@ -41,7 +50,7 @@ export default function Contact() {
           <li><a href={links.telegram} target="_blank" rel="noreferrer">Telegram</a></li>
         </ul>
       </div>
-      <form onSubmit={submit}>
+      <form className="reveal" onSubmit={submit}>
         <label htmlFor="name">Name</label>
         <input id="name" name="name" autoComplete="name" required maxLength={100} />
         <label htmlFor="email">Email</label>

@@ -1,48 +1,69 @@
-import { useEffect, useState } from 'react';
-import { cvUrl } from '../data';
-import Tibeb from './Tibeb';
-
-const clock = new Intl.DateTimeFormat('en-GB', {
-  hour: '2-digit',
-  minute: '2-digit',
-  timeZone: 'Africa/Addis_Ababa',
-});
+import { useEffect, useRef, useState } from 'react';
+import { cvUrl, layers } from '../data';
+import { prefersStill } from '../motion';
+import type { StackScene } from '../scene/stack';
 
 export default function Hero() {
-  const [now, setNow] = useState(() => new Date());
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<StackScene | null>(null);
+  const [layer, setLayer] = useState(0);
+  const [auto, setAuto] = useState(() => !prefersStill());
+  const [ready, setReady] = useState(false);
+
+  const pick = (i: number) => {
+    setAuto(false);
+    setLayer(i);
+  };
+
+  // Three.js loads after the text, so the page is readable straight away.
   useEffect(() => {
-    const t = setInterval(() => setNow(new Date()), 10_000);
-    return () => clearInterval(t);
+    let gone = false;
+    import('../scene/stack')
+      .then(({ createStack }) => {
+        if (gone || !canvas.current) return;
+        scene.current = createStack(canvas.current, { still: prefersStill(), onSelect: pick });
+        setReady(true);
+      })
+      .catch((err) => console.warn('3D scene is not available:', err));
+    return () => {
+      gone = true;
+      scene.current?.dispose();
+      scene.current = null;
+    };
   }, []);
 
+  useEffect(() => scene.current?.select(layer), [layer, ready]);
+
+  useEffect(() => {
+    if (!auto) return;
+    const t = setInterval(() => setLayer((l) => (l + 1) % layers.length), 3800);
+    return () => clearInterval(t);
+  }, [auto]);
+
   return (
-    <section className="hero" id="top">
+    <section className="hero band" id="top">
       <div className="hero-text">
-        <h1>Alazar Damena, <span className="nowrap">full-stack</span> developer</h1>
+        <p className="open-to">Available for contract or <span className="nowrap">full-time</span> remote work</p>
+        <h1><span>Alazar</span> <span>Damena</span></h1>
         <p className="lead">
-          I have built web and mobile applications for clients since 2022, strongest in React,
-          Next.js and TypeScript. I co-founded Mina Technologies, and I am currently building a
-          NestJS and PostgreSQL point of sale that connects to Ethiopia’s national e-invoicing
-          platform.
+          Full-stack developer in Addis Ababa. I build web and mobile products from the interface
+          down to the database.
         </p>
         <p className="actions">
-          <a className="button" href="#contact">Contact me</a>
+          <a className="button" href="#work">See my work</a>
           <a className="button quiet" href={cvUrl} target="_blank" rel="noreferrer">Read my CV</a>
         </p>
-        <dl className="facts">
-          <div>
-            <dt>Available for</dt>
-            <dd>Contract or full-time remote work</dd>
-          </div>
-          <div>
-            <dt>Based in</dt>
-            <dd>Addis Ababa (UTC+3), now {clock.format(now)}, with overlap hours to suit the team</dd>
-          </div>
-        </dl>
       </div>
-      <div className="hero-cloth">
-        <Tibeb cell={7} rows={5} />
-        <img src="/portrait.webp" width="447" height="558" alt="Alazar Damena, smiling with arms crossed" fetchPriority="high" />
+      <div className="stage">
+        <canvas ref={canvas} className={ready ? 'ready' : ''} role="img" aria-label="3D model of a software stack with four layers: interface, API, data and cloud" />
+      </div>
+      <div className="layers" role="group" aria-label="Layers of the stack">
+        {layers.map((l, i) => (
+          <button key={l.name} type="button" aria-pressed={i === layer} onClick={() => pick(i)}>
+            <strong>{l.name}</strong>
+            <span>{l.tech}</span>
+          </button>
+        ))}
       </div>
     </section>
   );
