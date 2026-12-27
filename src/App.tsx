@@ -1,3 +1,4 @@
+import { FiArrowUp } from 'react-icons/fi';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Current from './components/Current';
@@ -25,8 +26,8 @@ export default function App() {
       </main>
       <footer className="band">
         <p>© {new Date().getFullYear()} Alazar Damena Girma, Addis Ababa</p>
-        <a href="#top">Back to top</a>
       </footer>
+      <a className="to-top" href="#top" aria-label="Back to top" title="Back to top"><FiArrowUp aria-hidden="true" /></a>
     </>
   );
 }

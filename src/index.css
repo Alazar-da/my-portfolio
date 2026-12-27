@@ -189,7 +189,14 @@ input:hover, textarea:hover, input:focus, textarea:focus { border-color: var(--g
 textarea { resize: vertical; }
 form .button { justify-self: start; }
 
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; color: var(--soft); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 32px; color: var(--soft); }
+footer p { padding-right: 64px; }
+
+/* Floating button, shown once the first screen is scrolled past */
+.to-top { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 15; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--gold); border-radius: 50%; background: var(--card); color: var(--gold); font-size: 1.25rem; box-shadow: 0 8px 24px -8px #000a; opacity: 0; visibility: hidden; translate: 0 10px; transition: opacity 0.25s, translate 0.25s var(--out), visibility 0.25s, background-color 0.2s, color 0.2s; }
+[data-scrolled] .to-top { opacity: 1; visibility: visible; translate: none; }
+.to-top:hover { background: var(--button); color: var(--on-gold); }
+.to-top:focus-visible { border-radius: 50%; }
 
 /* Motion */
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }

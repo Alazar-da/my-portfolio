@@ -19,6 +19,7 @@ export function usePageMotion() {
     const update = () => {
       queued = 0;
       root.style.setProperty('--scroll', String(scrollY / Math.max(1, root.scrollHeight - innerHeight)));
+      root.toggleAttribute('data-scrolled', scrollY > innerHeight * 0.6);
       const jobs = document.querySelector<HTMLElement>('.jobs');
       if (jobs) {
         const r = jobs.getBoundingClientRect();
