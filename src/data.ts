@@ -49,17 +49,6 @@ export const featured: Featured[] = [
     links: [],
   },
   {
-    name: 'Real Cars',
-    kind: 'Vehicle showroom',
-    when: '2026',
-    text: 'A car showroom on the web, where visitors browse the inventory and turn each vehicle to see it from every side.',
-    detail: 'Inventory and vehicle pages, a visitor chatbot and an admin page.',
-    stack: 'Next.js, TypeScript, Three.js, Zustand',
-    image: '/work/real-cars.webp',
-    alt: 'Real Cars home page with a white off-road car crossing water',
-    links: [live('https://real-cars.vercel.app'), repo('real-cars')],
-  },
-  {
     name: 'Task Management System',
     kind: 'Project tracker',
     when: 'Aug 2026 – Nov 2026',
@@ -98,6 +87,7 @@ export interface Project {
 export const projects: Project[] = [
   { name: 'Mina Property Management ERP', group: 'Business systems', when: '2025 – 2026', text: 'Units, tenants, contracts, requests, payments and reporting, with multi-step forms and cached API data.', stack: 'Next.js, TanStack Query' },
   { name: 'Ethio HomeDepot', group: 'Online stores', when: '2025 – 2026', text: '20+ responsive screens for discovery, cart and checkout, with separate experiences for customers, suppliers, drivers and super admins.', stack: 'Next.js, React Native' },
+  { name: 'Real Cars', group: 'Online stores', when: '2026', text: 'Vehicle showroom where visitors browse the inventory and turn each car to see it from every side, with a chatbot and an admin page.', stack: 'Next.js, TypeScript, Three.js, Zustand', links: [live('https://real-cars.vercel.app'), repo('real-cars')] },
   { name: 'Damena Construction Materials ERP', group: 'Business systems', when: '2026', text: 'Cement stock, daily block production, sales, workshop services and payroll, with an owner portal and audit history. Mainly in Amharic.', stack: 'Next.js, Supabase, Electron', links: [repo('Damena-Construction-Materials-ERP')] },
   { name: 'Wereb Zejate', group: 'Mobile apps', when: '2026', text: 'Church song library with lyrics, translations, audio playback and offline data, plus an in-app admin area and its own REST API.', stack: 'React Native, Expo, Express.js, Supabase', links: [{ ...repo('wereb-zjati'), label: 'App code' }, { ...repo('wereb-zjati-backend'), label: 'API code' }] },
   { name: 'Bahran Inventory', group: 'Business systems', when: '2025', text: 'Stock dashboard for Tsehay Paints, with route guards that keep admins, storekeepers and sales staff on their own screens.', stack: 'Next.js' },

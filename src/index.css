@@ -127,7 +127,7 @@ section.hero { position: relative; display: grid; grid-template-columns: minmax(
 .about-work h3 { font-size: clamp(1.625rem, 2.4vw, 2.125rem); line-height: 1.12; font-stretch: 108%; letter-spacing: -0.02em; }
 .shot { overflow: hidden; border-radius: 8px; box-shadow: 0 30px 50px -28px #000c; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s var(--out); }
 .shot img { width: 100%; aspect-ratio: 12 / 7.2; object-fit: cover; object-position: left top; transition: scale 0.7s var(--out); }
-.deck article:is(:nth-child(1), :nth-child(3), :nth-child(5)) .shot img { object-position: center; }
+.deck article:is(:first-child, :last-child) .shot img { object-position: center; }
 .shot:hover img { scale: 1.03; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 650; }
 .links a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }

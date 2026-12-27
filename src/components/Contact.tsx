@@ -1,19 +1,10 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { email, links } from '../data';
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
-const clock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Addis_Ababa' });
-
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
-
-  const [time, setTime] = useState(() => clock.format(new Date()));
-
-  useEffect(() => {
-    const t = setInterval(() => setTime(clock.format(new Date())), 10_000);
-    return () => clearInterval(t);
-  }, []);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -39,7 +30,7 @@ export default function Contact() {
       <div className="reveal">
         <h2 id="contact-title">Tell me what you need built</h2>
         <p className="lead">
-          I am in Addis Ababa (UTC+3), where it is {time} now, and I keep overlap hours to suit your team.
+          I am in Addis Ababa (UTC+3), and I keep overlap hours to suit your team.
         </p>
         <ul className="ways">
           <li><a href={`mailto:${email}`}>{email}</a></li>

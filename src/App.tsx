@@ -25,7 +25,7 @@ export default function App() {
         <Contact />
       </main>
       <footer className="band">
-        <p>© {new Date().getFullYear()} Alazar Damena Girma, Addis Ababa</p>
+        <p>© {Math.max(2027, new Date().getFullYear())} Alazar Damena Girma, Addis Ababa</p>
       </footer>
       <a className="to-top" href="#top" aria-label="Back to top" title="Back to top"><FiArrowUp aria-hidden="true" /></a>
     </>
