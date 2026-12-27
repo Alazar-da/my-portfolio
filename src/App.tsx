@@ -1,45 +1,29 @@
-import Navbar from './components/Navbar'
-import Hero from './components/Home'
-import About from './components/About'
-import Process from './components/Process'
-import Portfolio from './components/Portfolio'
-import Project from './components/Project'
-import Skills from './components/Skills'
-import Contact from './components/Contact'
-import Footer from './components/Fotter'
-import { Toaster } from 'react-hot-toast'
+import Header from './components/Header';
+import Hero from './components/Hero';
+import Current from './components/Current';
+import Work from './components/Work';
+import Experience from './components/Experience';
+import Skills from './components/Skills';
+import Contact from './components/Contact';
+import Tibeb from './components/Tibeb';
 
-function App() {
-
+export default function App() {
   return (
     <>
-     <Toaster
-        position="top-right"
-        toastOptions={{
-          style: {
-            background: 'var(--toast-bg, #191919)',
-            color: 'var(--toast-fg, #e5e5e5)',
-            border: '1px solid rgba(76,76,76,0.5)',
-            borderRadius: '12px',
-            fontSize: '14px',
-          },
-          success: { duration: 3000 },
-          error: { duration: 3000 },
-        }}
-      />
-      <Navbar />
-      <main>
+      <a className="skip" href="#main">Skip to content</a>
+      <Header />
+      <main id="main">
         <Hero />
-        <About />
-        <Process />
-        <Portfolio />
-        <Project />
+        <Current />
+        <Work />
+        <Experience />
         <Skills />
         <Contact />
       </main>
-      <Footer />
+      <footer>
+        <Tibeb cell={4} />
+        <p className="band">© {new Date().getFullYear()} Alazar Damena Girma, Addis Ababa</p>
+      </footer>
     </>
-  )
+  );
 }
-
-export default App

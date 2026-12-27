@@ -1,4 +1,8 @@
 // api/send.js
+// Form input goes into an HTML email, so escape it first
+const esc = (value) =>
+  String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 export default async function handler(req, res) {
   // Only allow POST
   if (req.method !== 'POST') {
@@ -14,7 +18,7 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  const { name, email, location, budget, subject, message } = req.body;
+  const { name, email, location, budget, subject, message } = req.body ?? {};
 
   // Server-side validation
   if (!name || !email || !message) {
@@ -41,14 +45,14 @@ export default async function handler(req, res) {
         subject: subject ? `[Portfolio] ${subject}` : `[Portfolio] New message from ${name}`,
         html: `
           <h2>New Contact Form Submission</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          ${location ? `<p><strong>Location:</strong> ${location}</p>` : ''}
-          ${budget ? `<p><strong>Budget:</strong> ${budget}</p>` : ''}
-          ${subject ? `<p><strong>Subject:</strong> ${subject}</p>` : ''}
+          <p><strong>Name:</strong> ${esc(name)}</p>
+          <p><strong>Email:</strong> ${esc(email)}</p>
+          ${location ? `<p><strong>Location:</strong> ${esc(location)}</p>` : ''}
+          ${budget ? `<p><strong>Budget:</strong> ${esc(budget)}</p>` : ''}
+          ${subject ? `<p><strong>Subject:</strong> ${esc(subject)}</p>` : ''}
           <hr />
           <p><strong>Message:</strong></p>
-          <p>${message.replace(/\n/g, '<br />')}</p>
+          <p>${esc(message).replace(/\n/g, '<br />')}</p>
         `,
       }),
     });
